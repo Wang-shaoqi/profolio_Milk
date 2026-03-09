@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王劭祺 Shaoqi Wang — 互動設計 × 前端開發 × 新媒體藝術</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1209;
+  --paper: #f5f0e8;
+  --cream: #ede6d4;
+  --warm: #c8a96e;
+  --rust: #a85c38;
+  --moss: #4a6741;
+  --slate: #3d4a5c;
+  --muted: #8a7d6b;
+  --line: rgba(26,18,9,0.12);
+  --dark: #0f0c07;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif TC', serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(245,240,232,0.93); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 2.5rem; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { font-family:'Space Mono',monospace; font-size:.75rem; letter-spacing:.1em; color:var(--muted); }
+.nav-links { display:flex; gap:1.8rem; list-style:none; }
+.nav-links a {
+  font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.07em;
+  color:var(--muted); text-decoration:none; transition:color .2s;
+}
+.nav-links a:hover { color:var(--ink); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--ink); transition:all .3s; }
+.hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display:none; position:fixed; top:56px; left:0; right:0; z-index:99;
+  background:rgba(245,240,232,.97); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line); padding:1rem 2rem 1.5rem;
+  flex-direction:column; gap:.8rem;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-family:'Space Mono',monospace; font-size:.8rem; color:var(--ink); text-decoration:none; padding:.4rem 0; border-bottom:1px solid var(--line); }
+
+/* ── HERO ── */
+#home {
+  min-height:100vh; padding-top:56px;
+  display:grid; grid-template-columns:1fr 400px;
+  position:relative; overflow:hidden;
+}
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:5rem 4rem 5rem 6rem;
+  border-right:1px solid var(--line);
+}
+.hero-eyebrow {
+  font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.15em;
+  color:var(--warm); text-transform:uppercase; margin-bottom:1.2rem;
+  display:flex; align-items:center; gap:.7rem;
+}
+.hero-eyebrow::before { content:''; display:block; width:24px; height:1px; background:var(--warm); }
+h1.hero-name {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3.2rem,5.5vw,5rem); line-height:1.05; letter-spacing:-.02em;
+  margin-bottom:.5rem;
+}
+h1.hero-name .en { display:block; font-style:italic; color:var(--muted); font-size:.52em; }
+.hero-quote {
+  font-family:'Noto Serif TC',serif; font-style:italic;
+  font-size:.88rem; color:var(--muted); margin:.8rem 0 1.4rem;
+  padding-left:1rem; border-left:2px solid var(--warm);
+  line-height:1.6;
+}
+.hero-tagline { font-size:.93rem; color:#5a4f3f; margin-bottom:2.2rem; max-width:420px; line-height:1.9; }
+.hero-links { display:flex; gap:.7rem; flex-wrap:wrap; margin-bottom:2.2rem; }
+.hero-link {
+  font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.06em;
+  padding:.5rem 1rem; border:1px solid var(--ink); color:var(--ink);
+  text-decoration:none; transition:all .22s;
+}
+.hero-link:hover { background:var(--ink); color:var(--paper); }
+.hero-link.primary { background:var(--ink); color:var(--paper); }
+.hero-link.primary:hover { background:var(--rust); border-color:var(--rust); }
+.hero-tags { display:flex; gap:.45rem; flex-wrap:wrap; }
+.hero-tag {
+  font-family:'Space Mono',monospace; font-size:.62rem; padding:.22rem .6rem;
+  background:var(--cream); border:1px solid var(--line); color:var(--muted);
+}
+
+.hero-right {
+  background:var(--cream); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2rem; padding:3rem 2rem;
+  position:relative;
+}
+.avatar-box {
+  width:190px; height:190px; background:var(--warm); position:relative;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.avatar-box::after {
+  content:''; position:absolute; top:10px; left:10px; right:-10px; bottom:-10px;
+  border:1.5px solid var(--warm); z-index:-1;
+}
+.avatar-initials {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:3.8rem; color:rgba(255,255,255,.65); position:relative; z-index:1;
+}
+.hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; width:100%; }
+.stat-box {
+  background:var(--paper); border:1px solid var(--line);
+  padding:.9rem; text-align:center;
+}
+.stat-num { font-family:'DM Serif Display',serif; font-size:1.7rem; display:block; line-height:1; }
+.stat-lbl { font-family:'Space Mono',monospace; font-size:.58rem; color:var(--muted); letter-spacing:.05em; display:block; margin-top:.3rem; }
+.scroll-down {
+  position:absolute; bottom:1.5rem; right:1.5rem;
+  font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:.12em;
+  color:var(--muted); writing-mode:vertical-rl;
+  display:flex; align-items:center; gap:.5rem;
+}
+.scroll-down::after {
+  content:''; display:block; width:1px; height:36px; background:var(--muted);
+  animation:drop 1.6s ease-in-out infinite;
+}
+@keyframes drop { 0%,100%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} }
+
+/* ── SECTION ── */
+section { position:relative; z-index:1; }
+.section-inner { max-width:1080px; margin:0 auto; padding:5.5rem 2rem; }
+.sec-label {
+  font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.15em;
+  color:var(--warm); text-transform:uppercase; margin-bottom:.7rem;
+  display:flex; align-items:center; gap:.8rem;
+}
+.sec-label::after { content:''; flex:1; max-width:50px; height:1px; background:var(--line); }
+h2.sec-title {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.7rem); line-height:1.1; margin-bottom:2.8rem;
+}
+
+/* ── ABOUT ── */
+#about { background:var(--cream); border-top:1px solid var(--line); }
+.about-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:4rem; align-items:start; }
+.about-text p { font-size:.88rem; color:#3a3020; margin-bottom:1rem; line-height:1.95; }
+.about-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+.chip {
+  font-family:'Space Mono',monospace; font-size:.63rem; padding:.28rem .72rem;
+  background:var(--ink); color:var(--paper); letter-spacing:.03em;
+}
+.feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.feat {
+  background:var(--paper); border:1px solid var(--line);
+  padding:1.3rem; transition:transform .2s;
+}
+.feat:hover { transform:translateY(-3px); }
+.feat-icon { font-size:1.4rem; margin-bottom:.5rem; }
+.feat h3 { font-size:.82rem; font-weight:700; margin-bottom:.3rem; }
+.feat p { font-size:.75rem; color:var(--muted); line-height:1.55; }
+
+/* ── SKILLS ── */
+#skills { border-top:1px solid var(--line); }
+.skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; }
+.sk-group h3 {
+  font-family:'Space Mono',monospace; font-size:.63rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:1rem;
+  padding-bottom:.5rem; border-bottom:1px solid var(--line);
+}
+.sk-tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.sk-tag {
+  font-family:'Space Mono',monospace; font-size:.63rem; padding:.26rem .62rem;
+  background:var(--cream); border:1px solid var(--line); color:var(--ink); transition:all .2s;
+}
+.sk-tag:hover { background:var(--ink); color:var(--paper); }
+.sk-tag.h1 { background:var(--rust); color:#fff; border-color:var(--rust); }
+.sk-tag.h2 { background:var(--moss); color:#fff; border-color:var(--moss); }
+.sk-tag.h3c { background:var(--slate); color:#fff; border-color:var(--slate); }
+
+/* ── EDUCATION ── */
+#education { background:var(--cream); border-top:1px solid var(--line); }
+.edu-stack { display:flex; flex-direction:column; gap:2px; }
+.edu-row {
+  display:grid; grid-template-columns:160px 1fr;
+  border:1px solid var(--line); background:var(--paper);
+  overflow:hidden; transition:transform .2s;
+}
+.edu-row:hover { transform:translateX(5px); }
+.edu-yr {
+  background:var(--ink); color:var(--paper);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:1.5rem 1.2rem; font-family:'Space Mono',monospace; font-size:.63rem; letter-spacing:.04em;
+}
+.edu-yr strong { display:block; font-size:.95rem; margin-bottom:.3rem; }
+.edu-body { padding:1.5rem 2rem; }
+.edu-body h3 { font-size:.93rem; font-weight:700; margin-bottom:.2rem; }
+.edu-school { font-family:'Space Mono',monospace; font-size:.68rem; color:var(--warm); margin-bottom:.5rem; }
+.edu-body p { font-size:.82rem; color:var(--muted); line-height:1.65; }
+.edu-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.6rem; }
+.edu-tag { font-family:'Space Mono',monospace; font-size:.58rem; padding:.16rem .48rem; border:1px solid var(--line); color:var(--muted); }
+
+/* ── EXPERIENCE ── */
+#experience { border-top:1px solid var(--line); }
+.tl { position:relative; padding-left:2.2rem; }
+.tl::before { content:''; position:absolute; left:0; top:8px; bottom:0; width:1px; background:var(--line); }
+.tl-item { position:relative; margin-bottom:2.8rem; }
+.tl-item::before {
+  content:''; position:absolute; left:-2.2rem; top:9px;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--warm); border:2px solid var(--paper); box-shadow:0 0 0 1px var(--warm);
+}
+.tl-meta { font-family:'Space Mono',monospace; font-size:.63rem; color:var(--muted); margin-bottom:.3rem; letter-spacing:.04em; }
+.tl-role { font-size:1rem; font-weight:700; margin-bottom:.2rem; }
+.tl-org { font-family:'Space Mono',monospace; font-size:.7rem; color:var(--rust); margin-bottom:.6rem; }
+.tl-desc { font-size:.84rem; color:#4a3f30; line-height:1.75; }
+.tl-tags { display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.6rem; }
+.tl-t { font-family:'Space Mono',monospace; font-size:.6rem; padding:.16rem .5rem; background:var(--cream); border:1px solid var(--line); color:var(--muted); }
+
+/* ── PROJECTS ── */
+#projects { background:var(--dark); color:var(--paper); border-top:1px solid var(--line); }
+#projects .sec-label { color:var(--warm); }
+#projects .sec-label::after { background:rgba(255,255,255,.08); }
+#projects h2.sec-title { color:var(--paper); }
+.proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.proj-card {
+  border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03);
+  padding:1.8rem; display:flex; flex-direction:column;
+  transition:all .25s; position:relative; overflow:hidden;
+}
+.proj-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(200,169,110,.06),transparent);
+  opacity:0; transition:opacity .25s;
+}
+.proj-card:hover { background:rgba(255,255,255,.07); border-color:rgba(200,169,110,.3); transform:translateY(-4px); }
+.proj-card:hover::before { opacity:1; }
+.proj-num { font-family:'DM Serif Display',serif; font-style:italic; font-size:2.5rem; color:rgba(200,169,110,.18); line-height:1; margin-bottom:.8rem; }
+.proj-card h3 { font-size:.88rem; font-weight:700; margin-bottom:.5rem; line-height:1.4; color:var(--paper); }
+.proj-card p { font-size:.77rem; color:rgba(245,240,232,.5); line-height:1.7; flex:1; margin-bottom:1rem; }
+.proj-link {
+  font-family:'Space Mono',monospace; font-size:.62rem; color:var(--warm);
+  text-decoration:none; letter-spacing:.06em;
+  border-bottom:1px solid rgba(200,169,110,.3); padding-bottom:1px;
+  align-self:flex-start; transition:all .2s; margin-top:auto;
+}
+.proj-link:hover { color:#fff; border-color:#fff; }
+.proj-techs { display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.8rem; }
+.proj-tech { font-family:'Space Mono',monospace; font-size:.58rem; padding:.16rem .46rem; border:1px solid rgba(200,169,110,.25); color:var(--warm); }
+.proj-all { text-align:center; margin-top:2rem; }
+.proj-all a {
+  font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.1em;
+  color:var(--warm); text-decoration:none; border:1px solid rgba(200,169,110,.4);
+  padding:.6rem 1.6rem; transition:all .2s; display:inline-block;
+}
+.proj-all a:hover { background:rgba(200,169,110,.15); }
+
+/* ── AWARDS ── */
+#awards { background:var(--cream); border-top:1px solid var(--line); }
+.award-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.award-card {
+  background:var(--paper); border:1px solid var(--line); padding:1.5rem;
+  transition:transform .2s;
+}
+.award-card:hover { transform:translateY(-3px); }
+.award-icon { font-size:1.3rem; margin-bottom:.6rem; }
+.award-card h3 { font-size:.83rem; font-weight:700; margin-bottom:.3rem; line-height:1.4; }
+.award-card .award-org { font-family:'Space Mono',monospace; font-size:.63rem; color:var(--warm); margin-bottom:.4rem; }
+.award-card p { font-size:.77rem; color:var(--muted); line-height:1.55; }
+
+/* ── CONTACT ── */
+#contact { border-top:1px solid var(--line); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.contact-blurb h3 { font-family:'DM Serif Display',serif; font-size:1.6rem; margin-bottom:1rem; }
+.contact-blurb p { font-size:.86rem; color:var(--muted); line-height:1.9; margin-bottom:1.8rem; }
+.contact-info-list { display:flex; flex-direction:column; gap:.8rem; }
+.ci { display:flex; align-items:center; gap:.9rem; font-size:.84rem; }
+.ci-icon { width:34px; height:34px; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+.ci a { color:var(--ink); text-decoration:none; }
+.ci a:hover { color:var(--rust); }
+.contact-links { display:flex; flex-direction:column; gap:.8rem; }
+.cl {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.95rem 1.2rem; border:1px solid var(--line);
+  background:var(--cream); text-decoration:none; color:var(--ink);
+  transition:all .22s;
+}
+.cl:hover { background:var(--ink); color:var(--paper); }
+.cl span { font-size:.83rem; }
+.cl .arr { font-family:'Space Mono',monospace; font-size:.75rem; }
+.job-target { margin-top:2rem; padding:1.4rem; border:1px solid var(--line); background:var(--cream); }
+.job-target h4 { font-family:'Space Mono',monospace; font-size:.63rem; letter-spacing:.1em; text-transform:uppercase; color:var(--warm); margin-bottom:.8rem; }
+.job-tags { display:flex; flex-wrap:wrap; gap:.45rem; }
+.job-tag { font-family:'Space Mono',monospace; font-size:.63rem; padding:.25rem .62rem; background:var(--paper); border:1px solid var(--line); color:var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid var(--line); padding:1.8rem 2.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'Space Mono',monospace; font-size:.63rem; color:var(--muted);
+  background:var(--paper); position:relative; z-index:1;
+}
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #home{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:3.5rem 1.5rem 3rem}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .award-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .skills-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .award-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .edu-row{grid-template-columns:1fr}
+  .edu-yr{flex-direction:row;justify-content:space-between;align-items:center;padding:1rem 1.2rem}
+  .section-inner{padding:3.5rem 1.2rem}
+  h1.hero-name{font-size:2.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">SW · Portfolio 2025</span>
+  <ul class="nav-links">
+    <li><a href="#home">首頁</a></li>
+    <li><a href="#about">關於</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#education">學歷</a></li>
+    <li><a href="#experience">經歷</a></li>
+    <li><a href="#projects">作品</a></li>
+    <li><a href="#awards">得獎</a></li>
+    <li><a href="#contact">聯絡</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMob()">首頁</a>
+  <a href="#about" onclick="closeMob()">關於</a>
+  <a href="#skills" onclick="closeMob()">技能</a>
+  <a href="#education" onclick="closeMob()">學歷</a>
+  <a href="#experience" onclick="closeMob()">經歷</a>
+  <a href="#projects" onclick="closeMob()">作品</a>
+  <a href="#awards" onclick="closeMob()">得獎</a>
+  <a href="#contact" onclick="closeMob()">聯絡</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">互動設計 · 前端開發 · 新媒體藝術</p>
+    <h1 class="hero-name">
+      王劭祺
+      <span class="en">Shaoqi Wang</span>
+    </h1>
+    <p class="hero-quote">"放眼虛擬世界，腳踏實際人生"</p>
+    <p class="hero-tagline">
+      美術出身、跨域自學程式的好奇星人。就讀北科大互動設計系，熱衷將 Arduino 硬體、前端網頁、TouchDesigner 與 3D 美術融合為具有溫度的互動體驗，同時致力於 STEAM 教材研發與兒童教育推廣。
+    </p>
+    <div class="hero-links">
+      <a href="#projects" class="hero-link primary">查看作品集</a>
+      <a href="#contact" class="hero-link">聯絡我</a>
+      <a href="https://sites.google.com/view/muiko/works/project" target="_blank" class="hero-link">作品網站 ↗</a>
+      <a href="https://www.linkedin.com/in/shaoqi-wang-215a96369/" target="_blank" class="hero-link">LinkedIn ↗</a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">樂觀進取</span>
+      <span class="hero-tag">美術出身</span>
+      <span class="hero-tag">自學程式</span>
+      <span class="hero-tag">熱衷學習</span>
+      <span class="hero-tag">謙虛向學</span>
+      <span class="hero-tag">團隊合作</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-box"><span class="avatar-initials">SW</span></div>
+    <div class="hero-stats">
+      <div class="stat-box"><span class="stat-num">1.5yr</span><span class="stat-lbl">前端自學</span></div>
+      <div class="stat-box"><span class="stat-num">7mo+</span><span class="stat-lbl">Arduino</span></div>
+      <div class="stat-box"><span class="stat-num">8mo+</span><span class="stat-lbl">Blender</span></div>
+      <div class="stat-box"><span class="stat-num">9+</span><span class="stat-lbl">作品專案</span></div>
+    </div>
+    <div class="scroll-down">Scroll</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="sec-label reveal">關於我</p>
+    <h2 class="sec-title reveal">一個為了興趣，<br><em>從美術跨域自學程式的好奇星人。</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>我是王劭祺，目前就讀國立臺北科技大學互動設計系二年級。個性活潑樂觀、樂於學習新事物，是一隻熱衷學習、努力不懈的小烏龜。</p>
+        <p>本科廣告設計背景，擅長 2D 電繪與手繪，喜愛設計動物、有機生物與 Q 版角色。在校期間受到互動科技的吸引，開始跨域自學前端網頁開發（一年半），進而擴展到 Arduino 硬體研究（七個月）、Blender 3D 建模（超過八個月）與 TouchDesigner 互動裝置。</p>
+        <p>特別希望投入教材研發與製作，為國小至高中的孩童及青少年設計 STEAM 或 STEM 教材。已有故宮文化教案網頁開發與苗栗暑期營隊授課的實際經驗。</p>
+        <p>我相信即使學習能力較慢，只要一步一步慢慢往前進，終究能做出真正有意義的作品。</p>
+        <div class="about-chips">
+          <span class="chip">台北市內湖區</span>
+          <span class="chip">北科大 互動設計系</span>
+          <span class="chip">英文 中等</span>
+          <span class="chip">暑期實習 / 兼職</span>
+          <span class="chip">遠端工作有意願</span>
+        </div>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feat">
+          <div class="feat-icon">🎨</div>
+          <h3>美術設計</h3>
+          <p>2D 電繪、水彩素描，擅長角色、生物與場景原畫設計，熟練 Photoshop、Illustrator</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🔧</div>
+          <h3>硬體開發</h3>
+          <p>Arduino UNO R3、ESP32S 感測器整合與 IoT 裝置設計，藍牙串接應用</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">💻</div>
+          <h3>前端工程</h3>
+          <p>HTML、CSS3、JavaScript、Bootstrap5，四次教案網頁製作、全國競賽第10名</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">✨</div>
+          <h3>新媒體藝術</h3>
+          <p>TouchDesigner 互動裝置、P5.js 音樂視覺化、OpenCV、SparkAR 影像互動</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="sec-label reveal">技能專長</p>
+    <h2 class="sec-title reveal">工具與技術</h2>
+    <div class="skills-grid">
+      <div class="sk-group reveal">
+        <h3>前端 & 程式</h3>
+        <div class="sk-tags">
+          <span class="sk-tag h1">HTML / CSS3</span>
+          <span class="sk-tag h1">JavaScript</span>
+          <span class="sk-tag h1">Bootstrap5</span>
+          <span class="sk-tag">Vue.js（學習中）</span>
+          <span class="sk-tag">jQuery</span>
+          <span class="sk-tag">P5.js</span>
+          <span class="sk-tag">RWD 響應式</span>
+          <span class="sk-tag">Adobe Animate</span>
+        </div>
+      </div>
+      <div class="sk-group reveal">
+        <h3>硬體 & 互動</h3>
+        <div class="sk-tags">
+          <span class="sk-tag h1">Arduino</span>
+          <span class="sk-tag h1">ESP32S</span>
+          <span class="sk-tag">UNO R3</span>
+          <span class="sk-tag">C++</span>
+          <span class="sk-tag">OpenCV</span>
+          <span class="sk-tag">SparkAR</span>
+          <span class="sk-tag">Micro:bit</span>
+          <span class="sk-tag">Scratch 3</span>
+          <span class="sk-tag">MakeCode Arcade</span>
+        </div>
+      </div>
+      <div class="sk-group reveal">
+        <h3>3D & 新媒體</h3>
+        <div class="sk-tags">
+          <span class="sk-tag h2">Blender</span>
+          <span class="sk-tag h2">TouchDesigner</span>
+          <span class="sk-tag">3DCoat</span>
+          <span class="sk-tag">Unity VFX</span>
+          <span class="sk-tag">Stable Diffusion</span>
+          <span class="sk-tag">UV 展開</span>
+          <span class="sk-tag">骨架綁定</span>
+          <span class="sk-tag">ShapeKey</span>
+        </div>
+      </div>
+      <div class="sk-group reveal">
+        <h3>2D 美術</h3>
+        <div class="sk-tags">
+          <span class="sk-tag h3c">Photoshop</span>
+          <span class="sk-tag h3c">Illustrator</span>
+          <span class="sk-tag">水彩 / 素描</span>
+          <span class="sk-tag">角色設計</span>
+          <span class="sk-tag">場景原畫</span>
+          <span class="sk-tag">生物設計</span>
+          <span class="sk-tag">UI 設計</span>
+          <span class="sk-tag">逐格動畫</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="sec-label reveal">學歷背景</p>
+    <h2 class="sec-title reveal">學習歷程</h2>
+    <div class="edu-stack">
+      <div class="edu-row reveal">
+        <div class="edu-yr">
+          <strong>就讀中</strong>
+          <span>2022/9 — 2026/6</span>
+        </div>
+        <div class="edu-body">
+          <h3>互動設計系 四技日間</h3>
+          <p class="edu-school">國立臺北科技大學</p>
+          <p>主修互動設計，涵蓋硬體開發、VR 互動、3D 美術、前端工程與新媒體藝術，積極參與校內外展演與教材專案，從大一即連續產出跨域作品。</p>
+          <div class="edu-tags">
+            <span class="edu-tag">互動設計</span>
+            <span class="edu-tag">台北科技大學</span>
+            <span class="edu-tag">台北市</span>
+            <span class="edu-tag">四技日間</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-row reveal">
+        <div class="edu-yr">
+          <strong>高職畢業</strong>
+          <span>2019/9 — 2022/6</span>
+        </div>
+        <div class="edu-body">
+          <h3>廣告設計科</h3>
+          <p class="edu-school">市立松山家商</p>
+          <p>打下紮實的美術與視覺設計基礎，培養平面設計與創意表達能力，並在校期間開始自學前端網頁技術，以全國技藝競賽第10名佳績驗證學習成果。</p>
+          <div class="edu-tags">
+            <span class="edu-tag">廣告設計</span>
+            <span class="edu-tag">平面設計</span>
+            <span class="edu-tag">松山家商</span>
+            <span class="edu-tag">全國技藝競賽第10名</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="sec-label reveal">教育 & 實作經歷</p>
+    <h2 class="sec-title reveal">實務歷程</h2>
+    <div class="tl">
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">教育志工 · 長期</div>
+        <div class="tl-role">特殊兒童陪伴志工</div>
+        <div class="tl-org">臺北真理堂 喜樂園</div>
+        <div class="tl-desc">長期陪伴特殊需求兒童，培養同理心與耐心，學習如何以不同方式溝通與引導，也深化了對教育工作本質的理解。</div>
+        <div class="tl-tags"><span class="tl-t">特教陪伴</span><span class="tl-t">志工服務</span><span class="tl-t">兒童教育</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">暑期教育 · 約1個月</div>
+        <div class="tl-role">課程設計者 & 對輔老師</div>
+        <div class="tl-org">夏課 Follow Me！苗栗內灣國小暑期營隊</div>
+        <div class="tl-desc">擔任一至二年級的對輔，從課程設計、製作教具教材到親自授課，獨立完成整個教學週期。這是第一次真正「從頭做教育」的完整體驗，深刻體會教材設計對孩子學習的影響力。</div>
+        <div class="tl-tags"><span class="tl-t">課程設計</span><span class="tl-t">教具製作</span><span class="tl-t">授課</span><span class="tl-t">小學教育</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">教案網頁製作 · 2021/8 — 2021/12</div>
+        <div class="tl-role">網頁主頁面設計師 & 互動小遊戲開發者</div>
+        <div class="tl-org">110年故宮創客魔幻列車 — 文物融入 AI+STEAM 教育推廣課程</div>
+        <div class="tl-desc">主導「郎世寧驚煌詩色一行詩創作網頁」的主頁面設計、互動小遊戲開發及 LOGO 設計。活動全國約 17 所學校參與，親手做出有社會影響力的教育科技作品。</div>
+        <div class="tl-tags"><span class="tl-t">HTML</span><span class="tl-t">CSS3</span><span class="tl-t">JavaScript</span><span class="tl-t">Bootstrap4</span><span class="tl-t">STEAM 教育</span><span class="tl-t">故宮合作</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">教案網頁製作 · 2021/12 — 2022/1</div>
+        <div class="tl-role">網頁主頁面製作者</div>
+        <div class="tl-org">國立故宮博物院無聲詩教案活動網頁 — 南宋小品繪畫三行詩</div>
+        <div class="tl-desc">負責主頁面製作，並協助修改詩詞創作互動頁面的程式碼，串聯藝術典藏與數位互動，讓傳統文化在網路上延伸觸及更多學習者。</div>
+        <div class="tl-tags"><span class="tl-t">HTML</span><span class="tl-t">CSS3</span><span class="tl-t">Bootstrap4</span><span class="tl-t">故宮合作</span><span class="tl-t">文化教育</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">教案網頁製作 · 在學期間</div>
+        <div class="tl-role">教案網頁設計 & 製作者</div>
+        <div class="tl-org">臺北市立松山家商 — 閱思歷斈 / 海洋之子愛玩詩</div>
+        <div class="tl-desc">分別完成「松商地景一行詩」（單元六）及「海洋之子愛玩詩」兩套校內教案網頁的設計及製作，持續累積 RWD 響應式教材開發實戰經驗。</div>
+        <div class="tl-tags"><span class="tl-t">Bootstrap5</span><span class="tl-t">RWD</span><span class="tl-t">教案設計</span><span class="tl-t">松山家商</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="sec-label reveal">作品集</p>
+    <h2 class="sec-title reveal">精選專案</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <h3>Treasure Trove<br>IoT 智慧存錢筒</h3>
+        <p>與父母共同陪伴兒童建立金錢觀念的 IoT 裝置。整合光敏感測器幣值辨識、退幣系統，以 Arduino ESP32 藍牙串接 Unity 前端，硬體到應用一手完成。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Arduino</span><span class="proj-tech">ESP32</span>
+          <span class="proj-tech">Unity</span><span class="proj-tech">IoT</span><span class="proj-tech">藍牙</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">02</div>
+        <h3>Ragging Power Swing<br>爆炸棒球 VR 遊戲</h3>
+        <p>與夥伴自學 Unreal Engine 5.4 × ViveFocus VR 開發的體感互動遊戲，以 Chaos System 物理引擎實現棒球爆炸破壞效果，帶來純粹爽快的體感體驗。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Unreal 5.4</span><span class="proj-tech">ViveVR</span><span class="proj-tech">Chaos System</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
+        <h3>ChordBlooming<br>和絃音爆</h3>
+        <p>P5.js 單人獨立開發的互動音樂視覺化藝術。鍵盤演奏音階，音符碰撞融合成和弦，轉化為螢幕上爆開的光能粒子，結合聽覺與視覺的共感藝術體驗。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">P5.js</span><span class="proj-tech">音樂視覺化</span><span class="proj-tech">互動藝術</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">04</div>
+        <h3>生命之流<br>TouchDesigner 互動裝置</h3>
+        <p>人物移動偵測即時轉換為粒子生成的互動藝術裝置，以 Noise 驅動 3D 模型動態流動，每位觀者的身體移動都成為獨一無二的視覺詩篇。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">TouchDesigner</span><span class="proj-tech">粒子系統</span><span class="proj-tech">人體偵測</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">05</div>
+        <h3>Blood Shadow Awakening<br>血影覺醒 遊戲美術</h3>
+        <p>2D 動作遊戲美術創作，負責怪物角色、三種武器原畫繪製及 UI 圖示設計（結合 AI 生成圖片製作），以黑暗奇幻美學打造深邃視覺世界。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Photoshop</span><span class="proj-tech">角色設計</span><span class="proj-tech">UI 設計</span><span class="proj-tech">AI 輔助</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">06</div>
+        <h3>C 計畫<br>3D 文具建模與動畫</h3>
+        <p>Blender 3D 文具建模與武器變身動畫，涵蓋 ShapeKey 形變應用、UV 拆解及 Texture Baking，成果匯入 Unity 進行互動展示。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Blender</span><span class="proj-tech">ShapeKey</span><span class="proj-tech">UV 展開</span><span class="proj-tech">Baking</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">07</div>
+        <h3>舞動人心<br>2D 卷軸冒險遊戲</h3>
+        <p>北科大一年級期末專題，探討從眾效應的 2D 卷軸遊戲。負責生物角色、道具場景原畫設計、逐格動畫，以及作品官方展演網頁製作。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Photoshop</span><span class="proj-tech">HTML/CSS/JS</span><span class="proj-tech">Bootstrap4</span><span class="proj-tech">逐格動畫</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">08</div>
+        <h3>故宮 AI+STEAM<br>教案網頁系列</h3>
+        <p>參與兩件故宮教案網頁開發：「郎世寧驚煌詩色一行詩」（含互動小遊戲）及「南宋小品繪畫無聲詩三行詩」，全國逾17所學校使用。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">HTML</span><span class="proj-tech">CSS3</span><span class="proj-tech">JavaScript</span><span class="proj-tech">STEAM教育</span>
+        </div>
+        <a href="https://teiwpvzkrpaa38czjmlmtq.on.drv.tw/www/" target="_blank" class="proj-link">查看作品 →</a>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">09</div>
+        <h3>翱游馬祖 ×<br>舞動人心 美術創作</h3>
+        <p>以 Photoshop 繪製馬祖主題角色與場景線稿，及舞蹈精靈世界的角色、生物設計，以電繪語言探索人文敘事的視覺詩意。</p>
+        <div class="proj-techs">
+          <span class="proj-tech">Photoshop</span><span class="proj-tech">角色設計</span><span class="proj-tech">場景設計</span><span class="proj-tech">素描</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="proj-all reveal">
+      <a href="https://sites.google.com/view/muiko/works/project" target="_blank">查看完整作品集網站 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <p class="sec-label reveal">得獎 & 成就</p>
+    <h2 class="sec-title reveal">榮譽紀錄</h2>
+    <div class="award-grid">
+      <div class="award-card reveal">
+        <div class="award-icon">🏆</div>
+        <h3>全國技藝競賽<br>商業類網頁設計組 第10名</h3>
+        <p class="award-org">全國技能競賽 · 高職生涯</p>
+        <p>以自學前端網頁設計技術參加全國競賽，獲得優異名次，是自學成果的具體驗證。</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🏛️</div>
+        <h3>故宮 AI+STEAM 教育推廣<br>教案網頁主要製作者</h3>
+        <p class="award-org">國立故宮博物院 · 2021</p>
+        <p>主導完成全國性 STEAM 教育活動互動教案網頁，參與學校超過 17 所，具社會影響力的實作成就。</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">📚</div>
+        <h3>北科大互動設計系<br>歷屆校內公開展演</h3>
+        <p class="award-org">國立臺北科技大學 · 2022 — 現在</p>
+        <p>連續多個學期參與校內公開展演，作品涵蓋 IoT 裝置、VR 遊戲、3D 美術與互動裝置藝術等多元類型。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="sec-label reveal">聯絡我</p>
+    <h2 class="sec-title reveal">讓我們一起<br><em style="font-style:italic;color:var(--muted)">創造些什麼。</em></h2>
+    <div class="contact-grid">
+      <div class="contact-blurb reveal">
+        <p>我目前在找暑期實習或兼職機會，特別對數位教材設計師、兒童教材研發工程師、前端工程師與互動設計師有濃厚興趣，也希望有機會協助偏鄉教育發展。<br><br>
+        如果你的團隊正在做教育科技、互動裝置，或任何讓人眼睛一亮的創意專案，都非常歡迎與我聊聊！</p>
+        <div class="contact-info-list">
+          <div class="ci">
+            <div class="ci-icon">✉</div>
+            <a href="mailto:990003.milk@gmail.com">990003.milk@gmail.com</a>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">☎</div>
+            <a href="tel:+886966570072">0966-570-072</a>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <span>台北市內湖區 · 遠端工作有意願</span>
+          </div>
+        </div>
+        <div class="job-target">
+          <h4>希望職稱 & 職類</h4>
+          <div class="job-tags">
+            <span class="job-tag">數位教材設計師</span>
+            <span class="job-tag">兒童教材研發工程師</span>
+            <span class="job-tag">前端工程師</span>
+            <span class="job-tag">互動設計師</span>
+            <span class="job-tag">STEAM 教材開發</span>
+            <span class="job-tag">教育科技</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links reveal">
+        <a href="https://sites.google.com/view/muiko/works/project" target="_blank" class="cl">
+          <span>🎨 作品集網站</span><span class="arr">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/shaoqi-wang-215a96369/" target="_blank" class="cl">
+          <span>💼 LinkedIn 個人頁面</span><span class="arr">↗</span>
+        </a>
+        <a href="https://pda.104.com.tw/profile/preview?vno=76abdnuiw" target="_blank" class="cl">
+          <span>📄 104 人力銀行履歷</span><span class="arr">↗</span>
+        </a>
+        <a href="https://teiwpvzkrpaa38czjmlmtq.on.drv.tw/www/" target="_blank" class="cl">
+          <span>🏛️ 故宮教案網頁作品</span><span class="arr">↗</span>
+        </a>
+        <a href="mailto:990003.milk@gmail.com" class="cl">
+          <span>✉ 寄送 Email</span><span class="arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 王劭祺 Shaoqi Wang · 國立臺北科技大學 互動設計系</span>
+  <span>互動設計 × 前端開發 × 新媒體藝術</span>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMob() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    navAs.forEach(a => { a.style.color = a.getAttribute('href') === `#${cur}` ? 'var(--ink)' : ''; });
+  });
+</script>
+</body>
+</html>
